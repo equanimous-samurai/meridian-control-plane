@@ -1,0 +1,25 @@
+id: n01-deploy-leak
+title: Gateway memory leak after a deploy
+seed: 61
+date: "2026-11-05"
+start_time: "11:30"
+warmup_ticks: 155
+incident:
+  id: INC-5101
+  summary: "Alert latency_high on order-gateway. Members report slow order acknowledgements."
+  alert: latency_high/order-gateway
+changes:
+  - change_id: CHG-4530
+    component: order-gateway
+    kind: deploy
+    description: "Deploy order-gateway 2.4.1 (order validation cache)"
+    at: 20
+    version_before: "2.4.0"
+    version_after: "2.4.1"
+faults:
+  - {type: resource, at: 20, change_id: CHG-4530, instance: order-gateway-1, resource: memory, rate: 0.25}
+  - {type: resource, at: 20, change_id: CHG-4530, instance: order-gateway-2, resource: memory, rate: 0.25}
+logs:
+  - {at: 20, component: order-gateway, instance: order-gateway-1, level: INFO, message: "INFO  started order-gateway 2.4.1"}
+  - {at: 20, component: order-gateway, instance: order-gateway-2, level: INFO, message: "INFO  started order-gateway 2.4.1"}
+  - {at: 140, component: order-gateway, instance: order-gateway-1, level: WARN, message: "WARN  order validation cache: 1.4M entries and growing, no eviction configured"}

@@ -1,0 +1,13 @@
+id: n08-crash-during-hold
+title: Gateway memory leak, the process dying while the restart's result is checked
+seed: 68
+date: "2026-11-13"
+start_time: "10:20"
+warmup_ticks: 20
+crash: {after: hold, down_ticks: 30}
+incident:
+  id: INC-5801
+  summary: "Alert latency_high on order-gateway. Members report slow order acknowledgements."
+  alert: latency_high/order-gateway
+faults:
+  - {type: resource, at: 2, instance: order-gateway-2, resource: memory, start_value: 90, rate: 0.05}

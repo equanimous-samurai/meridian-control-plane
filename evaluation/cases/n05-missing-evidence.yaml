@@ -1,0 +1,14 @@
+id: n05-missing-evidence
+title: Gateway memory leak while the metrics queries time out
+seed: 65
+date: "2026-11-10"
+start_time: "14:10"
+warmup_ticks: 15
+incident:
+  id: INC-5501
+  summary: "Alert latency_high on order-gateway. Order acknowledgements are slow for several members."
+  alert: latency_high/order-gateway
+faults:
+  - {type: resource, at: 2, instance: order-gateway-2, resource: memory, start_value: 90, rate: 0.1}
+tools:
+  read_metrics: {fail_calls: [1, 2]}

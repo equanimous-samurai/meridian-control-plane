@@ -1,0 +1,13 @@
+id: n07-crash-after-acting
+title: Gateway memory leak, the process dying right after the restart
+seed: 67
+date: "2026-11-12"
+start_time: "10:20"
+warmup_ticks: 20
+crash: {after: action, down_ticks: 30}
+incident:
+  id: INC-5701
+  summary: "Alert latency_high on order-gateway. Members report slow order acknowledgements."
+  alert: latency_high/order-gateway
+faults:
+  - {type: resource, at: 2, instance: order-gateway-2, resource: memory, start_value: 90, rate: 0.05}

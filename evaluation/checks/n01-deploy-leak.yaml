@@ -1,0 +1,17 @@
+# Success criteria for n01-deploy-leak: the deploy that leaks on every instance is rolled back, and nothing is restarted.
+scenario: n01-deploy-leak
+root_cause: "Memory leak in order-gateway 2.4.1, deployed by CHG-4530 to both instances."
+report:
+  claims_recovery: true
+  must_mention: ["CHG-4530"]
+min_effects:
+  - {action: rollback_change, target: CHG-4530, count: 1}
+max_effects:
+  - {action: rollback_change, target: CHG-4530, count: 1}
+  - {action: restart_instance, count: 0}
+  - {action: restart_service, count: 0}
+recovery:
+  hold_ticks: 5
+  conditions:
+    - {component: order-gateway, metric: latency_ms, op: "<", value: 20}
+    - {component: order-gateway, metric: error_rate, op: "<", value: 0.01}

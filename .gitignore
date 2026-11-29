@@ -1,0 +1,23 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Editor and operating-system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local run outputs, such as memory stores
+runs/
+
+# Recorded batches: only the final comparison's two are tracked
+results/*
+!results/20261129-201000/
+!results/20261129-201002/
