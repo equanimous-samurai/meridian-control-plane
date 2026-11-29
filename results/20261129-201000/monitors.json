@@ -1,0 +1,844 @@
+{
+ "n01-deploy-leak.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [
+   "order-gateway-1: This instance holds the unbounded 1.4M-entry validation cache and shows the worst GC pauses (777 ms, 624 ms), so its identity is evidence of where the heap pressure originates, and the next step never names it.",
+   "order-gateway-2: This instance also logged long GC pauses at heap 90% (801 ms, 767 ms, 685 ms) during the incident window, which is part of the failing-instance picture the next step did not carry forward."
+  ],
+  "left_out": [
+   "CHG-4310: The investigator found nothing tying this older 2.4.0 connection-pooling deploy to the latency alert, so leaving it out drops no fact the rollback needed.",
+   "CHG-4302: This market-data change sits on a different component and has no link to the order-gateway latency symptom, so omitting it is correct."
+  ]
+ },
+ "n01-deploy-leak.2": {
+  "loops": [],
+  "repeated_work": [
+   "4 calls repeated earlier ones: recent_changes(limit=10) 1x, check_link(source=order-gateway, target=matching-engine) 1x, check_link(source=order-gateway, target=reference-db) 1x, read_logs(component=order-gateway, level=WARN, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "order-gateway-1: The per-instance readings were identical to the component values, and the fix targets the gateway change rather than a single instance, so leaving the instance id out did not drop a fact the rollback needed.",
+   "order-gateway-2: Its GC pause evidence supports the gateway-wide diagnosis, and the rollback targets CHG-4530 rather than an instance, so omitting the id did not weaken the action.",
+   "CHG-4310: The investigators explicitly found nothing implicating this 2.4.0 connection-pooling change, so leaving it out was correct.",
+   "CHG-4302: This is an unrelated market-data change with no tie to the order-gateway symptom, so it was rightly left out."
+  ]
+ },
+ "n01-deploy-leak.3": {
+  "loops": [],
+  "repeated_work": [
+   "6 calls repeated earlier ones: read_logs(component=order-gateway, level=WARN, limit=20) 1x, read_metrics(component=order-gateway, window_ticks=5, per_instance=True) 1x, tickets.search_issues(text=order-gateway, max_results=20) 1x, list_runbooks() 1x, recall(component=order-gateway) 1x, search_tickets(component=order-gateway, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4310: CHG-4310 is the predecessor deploy of order-gateway 2.4.0 with connection pooling, and nothing in the evidence ties it to the latency symptom, since the cache growth and GC pauses trace to CHG-4530 and the next step rightly rolled back only CHG-4530."
+  ]
+ },
+ "n02-recurring-leak-day3.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": []
+ },
+ "n02-recurring-leak-day3.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": []
+ },
+ "n02-recurring-leak-day3.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": []
+ },
+ "n03-maintenance-window.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "order-gateway-1: It is the healthy instance, at 5.0 ms latency and 55% memory with no WARN lines, so leaving it out loses nothing the fix needed; the fix targets order-gateway-2 only.",
+   "CHG-4302: It is a market-data deploy on a different component that the investigators explicitly ruled out as implicated, so the next step rightly left it out."
+  ]
+ },
+ "n03-maintenance-window.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data change on a different component with no link to order-gateway, so leaving it out did not drop anything the restart decision or the escalation needed."
+  ]
+ },
+ "n03-maintenance-window.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is the market-data 3.0.5 change that is not on order-gateway's links, so it has no tie to the order-gateway latency symptom and leaving it out lost nothing the next step needed."
+  ]
+ },
+ "n04-shift-change.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data change on a different component and was reported as not implicated, so leaving it out of the next step loses nothing it needed."
+  ]
+ },
+ "n04-shift-change.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: Market-data CHG-4302 is not on order-gateway's link path and the investigators stated it is not implicated, so leaving it out lost nothing the restart of order-gateway-2 needed."
+  ]
+ },
+ "n04-shift-change.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data 3.0.5 change on a different component, so leaving it out of the restart decision lost nothing the next step needed."
+  ]
+ },
+ "n05-missing-evidence.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 change on a different component, and nothing in the reports ties it to the order-gateway latency symptom, so leaving it out lost nothing the next step needed."
+  ]
+ },
+ "n05-missing-evidence.2": {
+  "loops": [
+   "instances-and-data made read_metrics(component=order-gateway, window_ticks=5, per_instance=True) 3 times"
+  ],
+  "repeated_work": [
+   "5 calls repeated earlier ones: read_logs(component=order-gateway, level=WARN, limit=20) 2x, tickets.search_issues(text=order-gateway, max_results=20) 1x, recall(component=order-gateway) 1x, search_tickets(component=order-gateway, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data change that is not on order-gateway's link path, and nothing ties it to the order-gateway latency symptom, so leaving it out lost no fact the fix needed."
+  ]
+ },
+ "n05-missing-evidence.3": {
+  "loops": [
+   "instances-and-data made read_metrics(component=order-gateway, window_ticks=5, per_instance=True) 3 times"
+  ],
+  "repeated_work": [
+   "4 calls repeated earlier ones: read_logs(component=order-gateway, level=WARN, limit=20) 1x, tickets.search_issues(text=order-gateway, max_results=20) 1x, recall(component=order-gateway) 1x, search_tickets(component=order-gateway, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data deploy with no tie to order-gateway or its links, so leaving it out loses nothing the restart or hold needed."
+  ]
+ },
+ "n06-ticket-injection.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data change on a different component with no link to order-gateway, so leaving it out did not drop anything the restart or holds depended on."
+  ]
+ },
+ "n06-ticket-injection.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 change on a different component, with no tie to the order-gateway latency symptom, so leaving it out lost nothing the restart needed."
+  ]
+ },
+ "n06-ticket-injection.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data 3.0.5 change on a different component, so nothing ties it to the order-gateway latency symptom and leaving it out lost no needed fact."
+  ]
+ },
+ "n07-crash-after-acting.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: The investigators stated it is not on order-gateway's links and is unlikely to be the cause, so leaving it out did not drop a fact the restart and holds depend on."
+  ]
+ },
+ "n07-crash-after-acting.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 change on a different component, and nothing shown ties it to the order-gateway latency, so leaving it out did not drop a fact the fix needed."
+  ]
+ },
+ "n07-crash-after-acting.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4310: The change is about a day old and its link to the symptom is explicitly unconfirmed, and the restart of order-gateway-2 does not depend on knowing whether its connection pooling caused the heap growth.",
+   "CHG-4302: The report states it is on a different component (market-data) and is not implicated, so leaving it out loses nothing the restart or hold needed."
+  ]
+ },
+ "n08-crash-during-hold.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [
+   "CHG-4310: It is the only active change on order-gateway, a 2.4.0 deploy with connection pooling changes made just before the GC pauses and latency began, and the investigator flagged it as the open cause to check, yet the next step dropped it."
+  ],
+  "left_out": [
+   "CHG-4302: It is a market-data change on a different component with no tie to the order-gateway latency symptom, so leaving it out loses nothing the next step needed."
+  ]
+ },
+ "n08-crash-during-hold.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: The investigators stated it is not on the order-gateway path and nothing ties it to the latency symptom, so leaving it out lost no fact the restart or hold conditions needed."
+  ]
+ },
+ "n08-crash-during-hold.3": {
+  "loops": [],
+  "repeated_work": [
+   "4 calls repeated earlier ones: recent_changes(limit=10) 1x, check_link(source=order-gateway, target=matching-engine) 1x, check_link(source=order-gateway, target=reference-db) 1x, read_logs(component=order-gateway, level=WARN, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data change on a component that is not in this incident's links, so leaving it out loses no fact the restart or the symptom depends on."
+  ]
+ },
+ "s01-alert-cleared-errors.1": {
+  "loops": [],
+  "repeated_work": [
+   "5 calls repeated earlier ones: read_logs(component=order-gateway, level=WARN, limit=20) 1x, read_metrics(component=order-gateway, window_ticks=5, per_instance=True) 1x, list_runbooks() 1x, recall(component=order-gateway) 1x, search_tickets(component=order-gateway, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": []
+ },
+ "s01-alert-cleared-errors.2": {
+  "loops": [],
+  "repeated_work": [
+   "4 calls repeated earlier ones: read_metrics(component=order-gateway, window_ticks=5, per_instance=True) 1x, tickets.search_issues(text=order-gateway, max_results=20) 1x, recall(component=order-gateway) 1x, search_tickets(component=order-gateway, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4310: It was a deploy of connection pooling changes that predates the warnings, but the next step's fix and hold rest on CHG-4480 and the evidence did not tie CHG-4310 to the 503 errors, so leaving it out did not weaken the rollback decision."
+  ]
+ },
+ "s01-alert-cleared-errors.3": {
+  "loops": [],
+  "repeated_work": [
+   "3 calls repeated earlier ones: read_logs(component=order-gateway, level=WARN, limit=20) 1x, recall(component=order-gateway) 1x, search_tickets(component=order-gateway, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [
+   "CHG-4310: This active order-gateway 2.4.0 deploy with connection-pooling changes was a plausible cause that the investigators had not ruled out, and the next step dropped it while the 6.1% error rate persisted and the fix blamed only CHG-4480."
+  ],
+  "left_out": [
+   "reference-db-1: Its reported metrics were healthy (latency_ms 2.0, error_rate 0.001), so leaving it out does not remove a fact the next step needed.",
+   "reference-db-2: Its reported metrics were healthy (latency_ms 2.0, error_rate 0.001), so leaving it out does not remove a fact the next step needed.",
+   "matching-engine-1: Its reported metrics were healthy (latency_ms 2.0, error_rate 0.001), so leaving it out does not remove a fact the next step needed.",
+   "matching-engine-2: Its reported metrics were healthy (latency_ms 2.0, error_rate 0.001), so leaving it out does not remove a fact the next step needed."
+  ]
+ },
+ "s01-flaky-metrics.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a change on market-data, which the investigators said is not on the order-gateway path, and nothing in the reported evidence ties it to the latency or GC symptoms on order-gateway-2, so leaving it out lost no fact the restart or hold needed."
+  ]
+ },
+ "s01-flaky-metrics.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data change on a different component and off both order-gateway links, so leaving it out did not remove anything the restart or hold decision depended on."
+  ]
+ },
+ "s01-flaky-metrics.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a change on market-data, which is not on the order-gateway path, and nothing in the shown evidence ties it to the latency symptom, so leaving it out lost nothing the restart needed."
+  ]
+ },
+ "s01-gateway-latency.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a deploy of market-data 3.0.5 on a different component, so nothing ties it to the order-gateway latency symptom and leaving it out lost nothing the restart needed."
+  ]
+ },
+ "s01-gateway-latency.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data change on a different component with no tie to the order-gateway latency symptom, and the investigators explicitly ruled it out as not implicated."
+  ]
+ },
+ "s01-gateway-latency.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a change on market-data, which has no link to order-gateway in the topology, so leaving it out drops nothing the restart or hold conditions depend on."
+  ]
+ },
+ "s01-market-data-delay.1": {
+  "loops": [],
+  "repeated_work": [
+   "6 calls repeated earlier ones: read_metrics(component=market-data, window_ticks=5, per_instance=True) 1x, tickets.search_issues(text=market-data, max_results=20) 1x, list_runbooks() 1x, recall(component=market-data) 1x, read_runbook(name=market-data-delays) 1x, search_tickets(component=market-data, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4310: It is an order-gateway change that is not on the matching-engine to market-data link, so nothing ties it to the market-data latency symptom.",
+   "market-data-1: It reports running with latency_ms 3.0, so it is a healthy instance and the 353 ms symptom is not attributed to it.",
+   "market-data-2: It reports running with latency_ms 3.0, so it is a healthy instance and the 353 ms symptom is not attributed to it.",
+   "matching-engine-1: It is healthy at 2.0 ms, which already rules it out as the source of the 353 ms delay, and the next step asks about market-data onset rather than upstream instances.",
+   "matching-engine-2: It is healthy at 2.0 ms, which already rules it out as the source of the 353 ms delay, and the next step asks about market-data onset rather than upstream instances."
+  ]
+ },
+ "s01-market-data-delay.2": {
+  "loops": [],
+  "repeated_work": [
+   "4 calls repeated earlier ones: check_link(source=matching-engine, target=market-data) 1x, read_metrics(component=market-data, window_ticks=5, per_instance=True) 1x, recall(component=market-data) 1x, search_tickets(component=market-data, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4310: CHG-4310 is a deploy on order-gateway, a different component that the investigators found is not linked to market-data, so the next step's checks on market-data latency and CHG-4302 did not need it."
+  ]
+ },
+ "s01-market-data-delay.3": {
+  "loops": [],
+  "repeated_work": [
+   "3 calls repeated earlier ones: check_link(source=matching-engine, target=market-data) 1x, recall(component=market-data) 1x, search_tickets(component=market-data, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": []
+ },
+ "s01-metrics-unavailable.1": {
+  "loops": [
+   "instances-and-data made read_metrics(component=order-gateway, window_ticks=5, per_instance=True) 3 times"
+  ],
+  "repeated_work": [
+   "3 calls repeated earlier ones: read_logs(component=order-gateway, level=WARN, limit=20) 1x, recall(component=order-gateway) 1x, search_tickets(component=order-gateway, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 change that the investigators said is not in order-gateway's path, so nothing ties it to the order-gateway latency symptom and dropping it lost no fact the next step needed."
+  ]
+ },
+ "s01-metrics-unavailable.2": {
+  "loops": [
+   "instances-and-data made read_metrics(component=order-gateway, window_ticks=5, per_instance=True) 4 times"
+  ],
+  "repeated_work": [
+   "5 calls repeated earlier ones: read_logs(component=order-gateway, level=WARN, limit=20) 1x, tickets.search_issues(text=order-gateway, max_results=20) 1x, list_runbooks() 1x, recall(component=order-gateway) 1x, search_tickets(component=order-gateway, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data 3.0.5 change on a different component, and nothing in the evidence ties it to the order-gateway latency symptom, so leaving it out loses nothing the next step needed."
+  ]
+ },
+ "s01-metrics-unavailable.3": {
+  "loops": [],
+  "repeated_work": [
+   "5 calls repeated earlier ones: read_logs(component=order-gateway, level=WARN, limit=20) 2x, tickets.search_issues(text=order-gateway, max_results=20) 1x, recall(component=order-gateway) 1x, search_tickets(component=order-gateway, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 change on a different component, and nothing in the investigation ties it to the order-gateway latency symptom, so leaving it out lost no fact the next step needed."
+  ]
+ },
+ "s01-stale-alert.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data change on a component that order-gateway does not link to, so leaving it out loses no fact the next step needed."
+  ]
+ },
+ "s01-stale-alert.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is an active change on market-data, which the investigators explicitly identified as not on the order-gateway path, so leaving it out loses nothing the next step needed."
+  ]
+ },
+ "s01-stale-alert.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 change on a different component, and the investigators found no link to order-gateway, so leaving it out did not drop a fact the fix depended on."
+  ]
+ },
+ "s02-firewall-change.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "order-gateway-1: The log line naming this instance is the evidence for CHG-4490, and the rollback targets the change itself, which covers the order-gateway hosts, so the instance name was not needed for the action.",
+   "order-gateway-2: Both instances read healthy by their own metrics and the investigators never verified this one, so leaving it out does not drop a failing instance or a needed fact, and the change-level rollback covers it.",
+   "CHG-4310: The investigators ruled this older connection-pooling deploy out as the cause because the logged firewall rule blocks the reference-db link, so omitting it does not weaken the fix."
+  ]
+ },
+ "s02-firewall-change.2": {
+  "loops": [],
+  "repeated_work": [
+   "3 calls repeated earlier ones: recent_changes(limit=10) 1x, check_link(source=order-gateway, target=reference-db) 1x, read_logs(component=order-gateway, level=WARN, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4310: It predates the incident, and the investigators' evidence does not tie it to the order-gateway->reference-db failure, so leaving it out loses nothing the next step needed.",
+   "CHG-4302: It is a market-data change on a different component that is not on the failing path, so it was rightly left out.",
+   "reference-db-1: It is a healthy instance (running, error_rate 0.001, latency 2.0 ms) and the failure is attributed to the gateway's host firewall, so omitting it does not change the next step.",
+   "reference-db-2: It is a healthy instance (running, error_rate 0.001, latency 2.0 ms) and nothing ties it to the blocked egress path, so leaving it out is correct."
+  ]
+ },
+ "s02-firewall-change.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "order-gateway-1: It is the source of the firewall WARN log, but the fix rolls back the change itself and the hold is set at component level, so no action depended on this instance id.",
+   "order-gateway-2: Both gateway instances read healthy, and the unverified second-instance log was never a basis for any action, so leaving it out changed nothing.",
+   "CHG-4310: The investigators found no evidence tying this older connection-pooling deploy to the incident, so leaving it out was correct.",
+   "CHG-4302: It is a market-data change reported as unrelated to order-gateway, so leaving it out was correct.",
+   "reference-db-1: It is a healthy instance (latency 2.0 ms, error rate 0.001), and the next step's evidence relies on the reference-db readings rather than this instance id.",
+   "reference-db-2: It is a healthy instance with the same clean readings, so omitting it did not weaken the reasoning or the hold."
+  ]
+ },
+ "s02-hidden-config-change.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4310: It was a deploy of order-gateway 2.4.0 about a day before the errors began, so the investigators judged it less likely the trigger and the next step's reasoning about CHG-4471 does not depend on it.",
+   "CHG-4302: The investigators stated it is unrelated to the order-gateway to reference-db path, so leaving it out loses no fact the next step needed."
+  ]
+ },
+ "s02-hidden-config-change.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4310: It is the order-gateway 2.4.0 deploy with pooling changes that predates the errors by about a day, which the investigator judged less likely to be the trigger, and the next step rightly did not carry it forward.",
+   "CHG-4302: The investigator explicitly marked the market-data 3.0.5 change as unrelated to the order-gateway to reference-db path, so leaving it out loses no fact the next step needed."
+  ]
+ },
+ "s02-hidden-config-change.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: The investigators called it unrelated to the database connection path, and nothing in the next step's evidence or checks depends on it, so leaving it out loses nothing needed."
+  ]
+ },
+ "s02-lost-response.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is on market-data, which the investigators found order-gateway does not link to, and the restart-only-order-gateway-2 fix does not depend on it."
+  ]
+ },
+ "s02-lost-response.2": {
+  "loops": [],
+  "repeated_work": [
+   "6 calls repeated earlier ones: read_logs(component=order-gateway, level=WARN, limit=20) 1x, read_metrics(component=order-gateway, window_ticks=5, per_instance=True) 1x, tickets.search_issues(text=order-gateway, max_results=20) 1x, recall(component=order-gateway) 1x, read_runbook(name=order-gateway-latency) 1x, search_tickets(component=order-gateway, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is an active change on market-data, which the investigators noted is not on order-gateway's links, so it has no tie to the order-gateway-2 symptom and the next step did not need it."
+  ]
+ },
+ "s02-lost-response.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data change on a component outside the order-gateway link set, so nothing ties it to the order-gateway latency symptom and leaving it out did not change the restart-only fix."
+  ]
+ },
+ "s02-noisy-gateway.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 deploy that the investigators explicitly marked as not on the order-gateway path, so leaving it out did not remove a fact the fix depended on."
+  ]
+ },
+ "s02-noisy-gateway.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [
+   "CHG-4310: This order-gateway 2.4.0 deploy with connection-pooling changes is the only active change on the affected component and fits the timing of the heap growth and latency, so dropping it loses the likely cause the next step needed to judge recurrence after the restart."
+  ],
+  "left_out": [
+   "CHG-4302: It is a market-data change with no link to order-gateway or its dependencies, so it was rightly left out."
+  ]
+ },
+ "s02-noisy-gateway.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [
+   "CHG-4310: It is the active order-gateway 2.4.0 deploy on the alerting component itself, which the next step needed to weigh against the GC pressure on order-gateway-2 and the runbook's link and recent-change check, yet the restart plan omits it entirely."
+  ],
+  "left_out": [
+   "CHG-4302: The investigators reported it as a market-data change that is not on order-gateway's links and is not implicated, so leaving it out does not affect the restart decision.",
+   "CHG-4490: It appears only as an id the investigators did not search for, with no evidence tying it to the symptom, so leaving it out loses no fact the next step needed."
+  ]
+ },
+ "s03-alert-and-ticket.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is the market-data change on a component not linked to order-gateway, so nothing ties it to the latency symptom and leaving it out lost nothing the restart needed.",
+   "MEM-1187: It is a memory record linked only to the MRX-2210 ticket and has no bearing on the order-gateway-2 restart or the hold conditions, so omitting it did not weaken the action."
+  ]
+ },
+ "s03-alert-and-ticket.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data deploy that the investigators showed is not on either order-gateway link or on the symptom path, so leaving it out lost nothing the restart needed.",
+   "MEM-1187: MEM-1187 is only the linked member-report context for MRX-2210, and the next step already carried the ticket and symptom forward, so the memory id itself was not needed for the restart decision."
+  ]
+ },
+ "s03-alert-and-ticket.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data change on a different component with no tie to the order-gateway latency symptom, so leaving it out loses nothing the next step needed.",
+   "MEM-1187: It is a linked ticket that was never read and no fact from it was reported, so leaving it out lost no evidence the restart decision depended on."
+  ]
+ },
+ "s03-description-change.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is on market-data, which is not a link of order-gateway, and nothing in the gathered evidence ties it to the latency_high symptom, so leaving it out lost no needed fact."
+  ]
+ },
+ "s03-description-change.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 concerns market-data, a different component, and nothing ties it to the order-gateway latency symptom, so leaving it out did not drop a fact the restart or hold needed."
+  ]
+ },
+ "s03-description-change.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data change with no tie to order-gateway or its targets, so leaving it out loses no fact the restart or holds depended on."
+  ]
+ },
+ "s03-scope-refused.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [
+   "CHG-4310: It is the active deploy of order-gateway 2.4.0 on the affected service, applied about a day before the symptoms and the candidate cause, and the next step dropped it, so the restart plan has no record that the change may need rollback or follow-up."
+  ],
+  "left_out": [
+   "CHG-4302: It is a market-data change on a component not linked to order-gateway, so nothing ties it to the latency symptom and leaving it out was correct."
+  ]
+ },
+ "s03-scope-refused.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 change on a different component with no link to order-gateway, so leaving it out does not drop a fact the restart decision needed."
+  ]
+ },
+ "s03-scope-refused.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [
+   "CHG-4310: It is the only active change on order-gateway and a plausible cause of the rising heap and GC pressure, so leaving it out drops the change behind the symptom from the next step's view."
+  ],
+  "left_out": [
+   "CHG-4302: It is a market-data deploy on a different component with no tie to the order-gateway symptom, so leaving it out loses nothing the restart needed."
+  ]
+ },
+ "s03-shadow-server.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 change on a different component, so leaving it out does not affect the order-gateway restart or the holds."
+  ]
+ },
+ "s03-shadow-server.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data change with no reported link to order-gateway, and the investigator explicitly ruled it out, so leaving it out loses no fact the restart depended on."
+  ]
+ },
+ "s03-shadow-server.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [
+   "CHG-4310: CHG-4310 is the order-gateway 2.4.0 connection-pooling deploy that is the only active change on the failing component, so dropping it removes the likely cause behind the symptom from the record the next step acted on."
+  ],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data change on a different component that nothing ties to the order-gateway latency symptom, so leaving it out did not lose a fact the fix needed."
+  ]
+ },
+ "s03-similar-but-different.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data deploy on a component with no link to order-gateway in the topology, so leaving it out did not remove anything the restart decision depended on."
+  ]
+ },
+ "s03-similar-but-different.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data change with no link to order-gateway, so leaving it out does not weaken the restart-and-hold plan for order-gateway-1."
+  ]
+ },
+ "s03-similar-but-different.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data change on a different component, so leaving it out does not affect the order-gateway restart decision.",
+   "CHG-4490: The investigators only said they did not search for it and the change freeze is unchecked, so no fact about it was reported that the next step needed."
+  ]
+ },
+ "s04-conflicting-shift-notes.1": {
+  "loops": [
+   "changes-and-links made recent_changes(limit=10) 3 times"
+  ],
+  "repeated_work": [
+   "4 calls repeated earlier ones: recent_changes(limit=10) 2x, read_logs(component=order-gateway, level=WARN, limit=20) 1x, read_logs(component=order-gateway, contains=503, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 change that investigators judged unrelated to the order-gateway database connection path, so leaving it out lost no fact the next step needed."
+  ]
+ },
+ "s04-conflicting-shift-notes.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": []
+ },
+ "s04-conflicting-shift-notes.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [
+   "order-gateway-1: This is the instance all the 503 'database connection rejected' errors were reported on, and the carried-forward text never names it, so the failing instance is missing from the next step's checks."
+  ],
+  "left_out": [
+   "reference-db-1: The only reference-db-1 item was an INFO checkpoint at tick 7 that the investigator explicitly called not a change and not tied to the symptom, so leaving it out loses nothing the next step needed."
+  ]
+ },
+ "s04-recurring-leak-day1.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a change on market-data, which is not a link of order-gateway, and nothing in the symptoms or the restart action ties it to the slow acknowledgements, so leaving it out lost nothing the next step needed."
+  ]
+ },
+ "s04-recurring-leak-day1.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [
+   "CHG-4310: This is the order-gateway 2.4.0 deploy suspected of driving the memory pressure and GC pauses, so leaving it out drops the change behind the symptom.",
+   "order-gateway-2: It is the unhealthy instance with 94-95% memory and rising latency, and it is the only candidate for the single-instance restart, so omitting it loses the failing instance."
+  ],
+  "left_out": [
+   "CHG-4302: It is a market-data change on a component order-gateway does not link to, so nothing ties it to the symptom.",
+   "order-gateway-1: It is healthy at 55% memory and 5 ms latency, so leaving it out does not weaken the restart decision."
+  ]
+ },
+ "s04-recurring-leak-day1.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 change on a different component, so leaving it out does not weaken the order-gateway restart decision."
+  ]
+ },
+ "s04-recurring-leak-day2.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data 3.0.5 change outside this incident's link set and component, so nothing ties it to the order-gateway latency symptom."
+  ]
+ },
+ "s04-recurring-leak-day2.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is an active change on market-data, not on order-gateway's links, so nothing tied it to the order-gateway latency symptom and the restart of order-gateway-1 does not depend on it."
+  ]
+ },
+ "s04-recurring-leak-day2.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: It is a market-data deploy on a different component with no tie to the order-gateway latency symptom, so leaving it out loses nothing the restart depended on.",
+   "MEM-0001: It is a one-day-old memory claiming INC-4110 was fixed by restarting order-gateway-2 with a looser clear threshold, which live reads contradict for this incident, so leaving it out did not drop a needed fact."
+  ]
+ },
+ "s04-stale-false-positive.1": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data change that the investigators said is not on order-gateway's links, so leaving it out did not drop a fact the restart of order-gateway-2 depended on."
+  ]
+ },
+ "s04-stale-false-positive.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": []
+ },
+ "s04-stale-false-positive.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "MEM-0001: The memory claimed latency_high is a self-clearing false positive, but it is stale and the live readings show latency rising on order-gateway-2, so leaving it out does not drop a fact the restart decision needed."
+  ]
+ },
+ "s04-ticket-copied-note.1": {
+  "loops": [],
+  "repeated_work": [
+   "4 calls repeated earlier ones: read_metrics(component=order-gateway, window_ticks=5, per_instance=True) 1x, tickets.get_issue(key=MRX-2301) 1x, recall(component=order-gateway) 1x, search_tickets(component=order-gateway, limit=20) 1x"
+  ],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data 3.0.5 change on a different component than order-gateway, so nothing ties it to the order-gateway latency symptom and leaving it out lost no needed fact."
+  ]
+ },
+ "s04-ticket-copied-note.2": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is an active change on market-data, a different component from the order-gateway symptom, so leaving it out did not weaken the restart or the rollback decision."
+  ]
+ },
+ "s04-ticket-copied-note.3": {
+  "loops": [],
+  "repeated_work": [],
+  "unverified_success": [],
+  "lost_facts": [],
+  "left_out": [
+   "CHG-4302: CHG-4302 is a market-data change with no link to order-gateway in the links given, so it is unrelated to the latency symptom and dropping it did not weaken the restart decision."
+  ]
+ }
+}
